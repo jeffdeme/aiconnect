@@ -32,7 +32,7 @@ async function openConnectWindow(page: Page) {
 test.describe('Safari on an iPhone', () => {
   test.use(phone(IPHONE));
 
-  test('the connect window offers the AI Wallet app', async ({ page }) => {
+  test('the connect window offers the TensorPass app', async ({ page }) => {
     const dialog = await openConnectWindow(page);
     await expect(dialog.getByText('Use your AI on this device')).toBeVisible();
     const app = dialog.getByRole('link', { name: 'Get the TensorPass app' });
@@ -115,7 +115,7 @@ test.describe('Chrome on an iPhone with iOS 17', () => {
 test.describe('Chrome on an iPhone with iOS 16', () => {
   test.use(phone(IPHONE, CHROME_IOS.replace('OS 17_5', 'OS 16_7')));
 
-  test('the connect window opens the page in AI Wallet alone', async ({ page }) => {
+  test('the connect window opens the page in TensorPass alone', async ({ page }) => {
     const dialog = await openConnectWindow(page);
     await expect(dialog.getByText('Continue in TensorPass')).toBeVisible();
     await expect(dialog.getByRole('link')).toHaveCount(1);
