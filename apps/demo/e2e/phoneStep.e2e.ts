@@ -70,13 +70,13 @@ test.describe('Safari on an iPad with a desktop user agent', () => {
 test.describe('Chrome on an iPhone with iOS 17', () => {
   test.use(phone(IPHONE, CHROME_IOS));
 
-  test('the connect window opens the page in Safari or in AI Wallet, in the same tab', async ({ page }) => {
+  test('the connect window opens the page in Safari or in TensorPass, in the same tab', async ({ page }) => {
     const dialog = await openConnectWindow(page);
-    await expect(dialog.getByText('Continue in Safari or in AI Wallet')).toBeVisible();
+    await expect(dialog.getByText('Continue in Safari or in TensorPass')).toBeVisible();
     const safari = dialog.getByRole('link', { name: 'Open in Safari' });
     await expect(safari).toHaveAttribute('href', `x-safari-${ORIGIN}/`);
     await expect(safari).not.toHaveAttribute('target');
-    const app = dialog.getByRole('link', { name: 'Open in AI Wallet' });
+    const app = dialog.getByRole('link', { name: 'Open in TensorPass' });
     await expect(app).toHaveAttribute('href', `${APP_LINK}${encodeURIComponent(`${ORIGIN}/`)}`);
     await expect(app).not.toHaveAttribute('target');
   });
@@ -99,7 +99,7 @@ test.describe('Chrome on an iPhone with iOS 17', () => {
     await page.getByRole('button', { name: 'Send' }).tap();
     await expect(page.getByRole('link', { name: 'Open in Safari' }))
       .toHaveAttribute('href', `x-safari-${address}#aiconnect-draft=${encodeURIComponent(DRAFT)}`);
-    await expect(page.getByRole('link', { name: 'Open in AI Wallet' }))
+    await expect(page.getByRole('link', { name: 'Open in TensorPass' }))
       .toHaveAttribute('href', `${APP_LINK}${encodeURIComponent(address)}`);
   });
 
@@ -107,7 +107,7 @@ test.describe('Chrome on an iPhone with iOS 17', () => {
     await page.goto('/elements.html');
     const inline = page.locator('aiconnect-chat[variant=inline]');
     await expect(inline.getByRole('link', { name: 'Open in Safari' }).first()).toBeVisible();
-    await expect(inline.getByRole('link', { name: 'Open in AI Wallet' }).first())
+    await expect(inline.getByRole('link', { name: 'Open in TensorPass' }).first())
       .toHaveAttribute('href', `${APP_LINK}${encodeURIComponent(`${ORIGIN}/elements.html`)}`);
   });
 });
@@ -117,9 +117,9 @@ test.describe('Chrome on an iPhone with iOS 16', () => {
 
   test('the connect window opens the page in AI Wallet alone', async ({ page }) => {
     const dialog = await openConnectWindow(page);
-    await expect(dialog.getByText('Continue in AI Wallet')).toBeVisible();
+    await expect(dialog.getByText('Continue in TensorPass')).toBeVisible();
     await expect(dialog.getByRole('link')).toHaveCount(1);
-    await expect(dialog.getByRole('link', { name: 'Open in AI Wallet' })).toBeVisible();
+    await expect(dialog.getByRole('link', { name: 'Open in TensorPass' })).toBeVisible();
   });
 });
 
