@@ -84,10 +84,10 @@ test.describe('Chrome on an iPhone with iOS 17', () => {
   test('a module offers the same two links in its language', async ({ page }) => {
     const address = `${ORIGIN}/?module=inline&lang=fr`;
     await page.goto(address);
-    await expect(page.getByText('Continuez dans Safari ou dans AI Wallet')).toBeVisible();
+    await expect(page.getByText('Continuez dans Safari ou dans TensorPass')).toBeVisible();
     await expect(page.getByRole('link', { name: 'Ouvrir dans Safari' }))
       .toHaveAttribute('href', `x-safari-${address}`);
-    await expect(page.getByRole('link', { name: 'Ouvrir dans AI Wallet' }))
+    await expect(page.getByRole('link', { name: 'Ouvrir dans TensorPass' }))
       .toHaveAttribute('href', `${APP_LINK}${encodeURIComponent(address)}`);
   });
 
