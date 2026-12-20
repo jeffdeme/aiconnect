@@ -104,7 +104,8 @@ const en: PickerMessages = {
       + 'Install it, then allow AI Wallet in Safari to use your AI here.',
     appButton: 'Get the TensorPass app',
     switchTitle: 'Continue in Safari or in TensorPass',
-    switchText: 'Use your AI in Safari with the AI Wallet extension, or in the TensorPass app. Open this page in either one.',
+    switchText: 'Use your AI in Safari with the AI Wallet extension, or in the TensorPass app. '
+      + 'Open this page in either one.',
     appOnlyTitle: 'Continue in TensorPass',
     appOnlyText: 'This site can use your AI in the TensorPass app. Open this page there.',
     safariButton: 'Open in Safari',
