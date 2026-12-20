@@ -67,3 +67,11 @@ test('the refusal of a file over the count reads right for any count, one includ
     assert.match(messages.attachRefusedCount.replace('\u00a0', ' '), pattern, locale);
   }
 });
+
+test('the waiting step says the answer appears on this page, not in the wallet', () => {
+  assert.match(builtInMessages.en.waitingText, /the answer appears on this page/);
+  assert.ok(builtInMessages.fr.waitingText.includes('la réponse'));
+  assert.ok(builtInMessages.he.waitingText.includes('התשובה'));
+  assert.ok(builtInMessages.ar.waitingText.includes('الإجابة'));
+  assert.ok(builtInMessages.zh.waitingText.includes('答案'));
+});
