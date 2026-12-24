@@ -68,9 +68,9 @@ test('the refusal of a file over the count reads right for any count, one includ
   }
 });
 
-test('the waiting step says the answer appears on this page, not in the wallet', () => {
+test('the waiting step says that the answer appears on this page', () => {
   assert.match(builtInMessages.en.waitingText, /the answer appears on this page/);
-  assert.ok(builtInMessages.fr.waitingText.includes('la réponse'));
+  assert.ok(builtInMessages.fr.waitingText.includes('La réponse'));
   assert.ok(builtInMessages.he.waitingText.includes('התשובה'));
   assert.ok(builtInMessages.ar.waitingText.includes('الإجابة'));
   assert.ok(builtInMessages.zh.waitingText.includes('答案'));

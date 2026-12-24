@@ -90,8 +90,7 @@ const en: PickerMessages = {
   connectText: '{wallet} answers this site with the AI plan you already pay for.',
   connectButton: 'Connect {wallet}',
   waitingTitle: 'Continue in {wallet}',
-  waitingText:
-      'Its window is open. Approve there, then come back here: the answer appears on this page.',
+  waitingText: 'Its window is open. Approve there, then come back here: the answer appears on this page.',
   installTitle: 'Use your ChatGPT, Claude or Gemini plan here',
   installText: (browser) => `Add AI Wallet to ${browser ?? 'your browser'} and this site answers with the AI plan `
     + 'you already pay for: ChatGPT, Claude, Gemini, Grok and more.',
@@ -157,8 +156,8 @@ const fr: PickerMessages = {
   connectText: '{wallet} répond à ce site avec l\'abonnement d\'IA que vous payez déjà.',
   connectButton: 'Connecter {wallet}',
   waitingTitle: 'Continuez dans {wallet}',
-  waitingText:
-      'Sa fenêtre est ouverte. Approuvez-y la connexion, puis revenez ici, la réponse s’affichera sur cette page.',
+  waitingText: 'Sa fenêtre est ouverte. Approuvez-y la connexion, puis revenez ici. La réponse s\'affichera sur cette '
+    + 'page.',
   installTitle: 'Utilisez ici votre abonnement ChatGPT, Claude ou Gemini',
   installText: (browser) => `Ajoutez AI Wallet à ${browser ?? 'votre navigateur'} et ce site répond avec `
     + 'l\'abonnement d\'IA que vous payez déjà : ChatGPT, Claude, Gemini, Grok et d\'autres.',
