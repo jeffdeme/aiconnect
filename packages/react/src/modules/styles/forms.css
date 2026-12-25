@@ -59,6 +59,14 @@
   box-shadow: var(--aic-m-raise);
 }
 
+/* Chromium and Firefox apply `overscroll-behavior: contain` to a box with nothing to scroll too. Set in the page, an
+   empty conversation or a question box of one line would then stop the wheel and hold the page the visitor scrolls
+   past, so both contain their scroll only while they have one (Conversation.tsx and Composer.tsx). The other forms
+   lie over the page, so they keep `contain` as it is. */
+.aic-inline :is(.aic-log, .aic-field-input):not([data-scrolls]) {
+  overscroll-behavior: auto;
+}
+
 .aic-panel {
   --aic-m-slide: 28px;
   position: fixed;
@@ -95,7 +103,9 @@
   animation: aic-pop-in 240ms var(--aic-m-ease);
 }
 
-.aic-popup[dir='rtl'] {
+/* :where() keeps the weight of .aic-popup, so the phone rule below, which comes later, still covers the screen in
+   Hebrew and Arabic, and a site's rule of one class loaded after this stylesheet still wins over both. */
+.aic-popup:where([dir='rtl']) {
   right: auto;
   left: 20px;
   transform-origin: bottom left;

@@ -242,12 +242,36 @@ export function memoryStorage(): Storage {
   };
 }
 
-// The page's address, whose landing fragment the page drops.
-export function playedAddress(href: string): PageAddress {
+// The page's address, whose landing fragment the page drops and whose return navigation the test records.
+// `later` holds the tasks the page runs again while a router may write the address back, which a test runs with
+// `runLater`.
+export interface PlayedAddress extends PageAddress {
+  href: string;
+  navigated: string[];
+  navigate(address: string): void;
+  later: (() => void)[];
+  runLater(): void;
+}
+
+export function playedAddress(href: string): PlayedAddress {
   return {
     href,
+    navigated: [],
+    later: [],
     replace(address) {
       this.href = address;
+    },
+    navigate(address) {
+      this.navigated.push(address);
+      this.href = address;
+    },
+    again(task) {
+      this.later.push(task);
+    },
+    runLater() {
+      for (const task of this.later) {
+        task();
+      }
     },
   };
 }
